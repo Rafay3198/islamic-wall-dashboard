@@ -31,6 +31,7 @@ export function UmrahView({ onNotify }: UmrahViewProps) {
   const [total, setTotal] = useState(0);
   const [sectionFilter, setSectionFilter] = useState<UmrahFilterSection>("all");
   const [activeOnly, setActiveOnly] = useState(false);
+  const [showUrdu, setShowUrdu] = useState(true);
   const [searchInput, setSearchInput] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [loading, setLoading] = useState(false);
@@ -219,6 +220,17 @@ export function UmrahView({ onNotify }: UmrahViewProps) {
             </span>
             Active Only
           </button>
+
+          <button
+            type="button"
+            className="switch-btn"
+            onClick={() => setShowUrdu((v) => !v)}
+          >
+            <span className={`switch-track ${showUrdu ? "on" : ""}`}>
+              <span className="switch-thumb" />
+            </span>
+            Show Urdu
+          </button>
         </div>
 
         <div className="toolbar-right" style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
@@ -302,6 +314,12 @@ export function UmrahView({ onNotify }: UmrahViewProps) {
 
                   {item.translation && (
                     <p className="english-line">{item.translation}</p>
+                  )}
+
+                  {showUrdu && item.translation_ur && (
+                    <p className="urdu-text" dir="rtl" style={{ margin: "6px 0 0" }}>
+                      {item.translation_ur}
+                    </p>
                   )}
                 </div>
 

@@ -34,6 +34,7 @@ export function UmrahFormModal({
   const [arabic, setArabic] = useState("");
   const [transliteration, setTransliteration] = useState("");
   const [translation, setTranslation] = useState("");
+  const [translationUr, setTranslationUr] = useState("");
   const [sortOrder, setSortOrder] = useState(0);
   const [isActive, setIsActive] = useState(true);
   const [localError, setLocalError] = useState<string | null>(null);
@@ -51,6 +52,7 @@ export function UmrahFormModal({
       setArabic(editingItem.arabic ?? "");
       setTransliteration(editingItem.transliteration ?? "");
       setTranslation(editingItem.translation ?? "");
+      setTranslationUr(editingItem.translation_ur ?? "");
       setSortOrder(editingItem.sort_order);
       setIsActive(editingItem.is_active);
     } else {
@@ -63,6 +65,7 @@ export function UmrahFormModal({
       setArabic("");
       setTransliteration("");
       setTranslation("");
+      setTranslationUr("");
       setSortOrder(0);
       setIsActive(true);
     }
@@ -111,6 +114,7 @@ export function UmrahFormModal({
       arabic: arabic.trim(),
       transliteration: transliteration.trim(),
       translation: translation.trim(),
+      translation_ur: translationUr.trim(),
       sort_order: Number(sortOrder) || 0,
       is_active: isActive
     });
@@ -246,6 +250,18 @@ export function UmrahFormModal({
               />
             </div>
 
+            <div>
+              <label className="field-label">Urdu Translation (optional — shown when Urdu toggle is ON in App)</label>
+              <textarea
+                className="textarea urdu-text"
+                dir="rtl"
+                rows={2}
+                value={translationUr}
+                onChange={(e) => setTranslationUr(e.target.value)}
+                placeholder="اللہ پاک ہے، تمام تعریفیں اللہ ہی کے لیے ہیں..."
+              />
+            </div>
+
             <div className="two-col" style={{ alignItems: "end" }}>
               <div>
                 <label className="field-label">Sort Order</label>
@@ -320,6 +336,15 @@ export function UmrahFormModal({
               )}
               {translation.trim() && (
                 <p className="preview-english">{translation.trim()}</p>
+              )}
+              {translationUr.trim() && (
+                <p
+                  className="urdu-text"
+                  dir="rtl"
+                  style={{ textAlign: "center", fontSize: 13.5, color: "#E7D8B6", margin: "6px 0 0" }}
+                >
+                  {translationUr.trim()}
+                </p>
               )}
             </div>
             <span className="section-meta">Umrah Journey Preview</span>

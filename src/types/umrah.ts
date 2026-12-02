@@ -24,6 +24,7 @@ export interface UmrahItem {
   arabic?: string;
   transliteration?: string;
   translation?: string;
+  translation_ur?: string;
   sort_order: number;
   is_active: boolean;
   created_at: string;
@@ -64,6 +65,7 @@ export interface CreateUmrahItemInput {
   arabic?: string;
   transliteration?: string;
   translation?: string;
+  translation_ur?: string;
   sort_order?: number;
   is_active?: boolean;
 }
@@ -78,6 +80,7 @@ export interface UpdateUmrahItemInput {
   arabic?: string;
   transliteration?: string;
   translation?: string;
+  translation_ur?: string;
   sort_order?: number;
   is_active?: boolean;
 }
